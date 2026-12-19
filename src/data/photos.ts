@@ -35,4 +35,5 @@ export const initiativePhoto: Record<string, { src: string; alt: string }> = {
 };
 
 /** Responsive WebP candidates generated next to each stock JPG (-640, -1000, -1400). */
-export const srcset = (src: string) => { const b = src.replace(/\.jpg$/, ''); return `${b}-640.webp 640w, ${b}-1000.webp 1000w, ${b}-1400.webp 1400w`; };
+import { url } from '../lib/url';
+export const srcset = (src: string) => { const b = url(src.replace(/\.jpg$/, '')); return `${b}-640.webp 640w, ${b}-1000.webp 1000w, ${b}-1400.webp 1400w`; };

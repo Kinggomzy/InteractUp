@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { quiz } from '../data/site';
 import { picksFor, paceFor } from '../lib/matchmaker';
+import { url } from '../lib/url';
 const QS = [{ k: 'profile', t: 'Which best describes you?', o: quiz.profile }, { k: 'priority', t: 'What matters most right now?', o: quiz.priority }, { k: 'commit', t: 'How much time can you give?', o: quiz.commit }] as const;
 export default function Matchmaker() {
   const [step, setStep] = useState(0); const [a, setA] = useState<Record<string, string>>({});
@@ -20,7 +21,7 @@ export default function Matchmaker() {
         <div aria-live="polite">
           <h2 className="q-title">Your curated initiatives match</h2>
           <p className="muted" style={{ marginBottom: 20 }}>Profile: {a.profile}. Priority: {a.priority}. Best pace: {pace.toLowerCase()}.</p>
-          <div className="result-list">{picks.map(([t, d, h]) => <a key={t} href={h} className="card" style={{ textDecoration: 'none' }}><h3 className="h3">{t}</h3><p>{d}</p></a>)}</div>
+          <div className="result-list">{picks.map(([t, d, h]) => <a key={t} href={url(h)} className="card" style={{ textDecoration: 'none' }}><h3 className="h3">{t}</h3><p>{d}</p></a>)}</div>
           <div className="row" style={{ marginTop: 24 }}><a className="btn btn-accent" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">Meet active peers on WhatsApp</a><button className="btn btn-ghost" onClick={() => { setStep(0); setA({}); }}>Restart quiz</button></div>
         </div>
       )}

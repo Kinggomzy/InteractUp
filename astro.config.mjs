@@ -6,5 +6,6 @@ export default defineConfig({
   site: 'https://interactup.in',
   integrations: [react(), sitemap()],
   output: 'static',
+  base: process.env.BASE_PATH || '/',
   build: { inlineStylesheets: 'always' }
 });
