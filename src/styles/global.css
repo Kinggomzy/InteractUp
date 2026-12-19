@@ -91,9 +91,11 @@ button { cursor: pointer; }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; transition: background .2s; }
 .icon-btn:hover { background: var(--accent-soft); }
 .burger { display: none; }
-.burger span { display: block; width: 16px; height: 1.5px; background: var(--ink); margin: 2.5px 0; transition: transform .3s var(--ease), opacity .2s; }
-.burger[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
-.burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+.burger { align-content: center; justify-items: center; }
+.burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); margin: 2.5px 0; transition: transform .3s var(--ease), opacity .2s; }
+.burger[aria-expanded='true'] span:first-child { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+.burger[aria-expanded='true'] span:last-child { transform: translateY(-7px) rotate(-45deg); }
 .drawer { position: fixed; inset: 60px 0 0 0; z-index: 99; background: var(--bg); padding: 24px; overflow: auto; display: none; }
 .drawer.open { display: block; }
 .drawer a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 1.35rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; }
