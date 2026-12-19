@@ -12,5 +12,6 @@ export default [
   ...astro.configs['jsx-a11y-recommended'],
   { files: ['**/*.tsx'], ...jsxA11y.flatConfigs.recommended },
   { languageOptions: { globals: { ...globals.browser } } },
+  { files: ['scripts/**', '*.config.*'], languageOptions: { globals: { ...globals.node } } },
   { rules: { '@typescript-eslint/no-explicit-any': 'off', '@typescript-eslint/no-unused-expressions': 'off', 'no-empty': ['error', { allowEmptyCatch: true }] } }
 ];

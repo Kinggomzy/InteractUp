@@ -126,13 +126,16 @@ const graph = [org, site, ...crumbs, ...jsonLd];
       const linked = $$<HTMLElement>('[data-scroll]');
       let ticking = false;
       const onScroll = () => {
+        // Read phase first, then write phase, so the browser lays out once per frame.
         const h = document.documentElement.scrollHeight - innerHeight;
-        root.style.setProperty('--scroll', String(h > 0 ? scrollY / h : 0));
-        for (const el of linked) { const r = el.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * 0.95 - r.top) / (innerHeight * 0.6))); el.style.setProperty('--p', p.toFixed(3)); }
+        const y = scrollY, vh = innerHeight;
+        const tops = linked.map((el) => el.getBoundingClientRect().top);
+        root.style.setProperty('--scroll', String(h > 0 ? y / h : 0));
+        linked.forEach((el, i) => el.style.setProperty('--p', Math.min(1, Math.max(0, (vh * 0.95 - tops[i]) / (vh * 0.6))).toFixed(3)));
         ticking = false;
       };
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-      addEventListener('resize', onScroll); onScroll();
+      addEventListener('resize', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true }); ticking = true; requestAnimationFrame(onScroll);
 
       // reveal + counters
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });

@@ -10,7 +10,8 @@
     "check": "astro check",
     "test": "vitest run",
     "lint": "eslint .",
-    "ci": "pnpm lint && pnpm test && pnpm build"
+    "ci": "pnpm lint && pnpm test && pnpm build && pnpm budget",
+    "budget": "node scripts/check-budget.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.3.0",

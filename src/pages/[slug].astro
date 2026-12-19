@@ -9,6 +9,8 @@ import { experiences, gallery, committee, sourceDetails } from '../data/ecosyste
 import { projectTracks, applications } from '../data/initiatives';
 import Slider from '../components/Slider.astro';
 import { slugPhoto, srcset } from '../data/photos';
+import { posterDims } from '../data/poster-dims';
+const small = (f: string, w: number) => `/images/interactup/${f.replace('.webp', '')}-${w}.webp`;
 import { SITE, faqs, cities, trackMeta, committeeBenefits, announcements, galleryCats, galleryCat } from '../data/site';
 export function getStaticPaths() { return experiences.filter((e) => e.slug !== 'immersion').map((experience) => ({ params: { slug: experience.slug }, props: { experience } })); }
 const { experience: e } = Astro.props;
@@ -64,13 +66,13 @@ const galleryLd = s === 'gallery' ? [{ '@context': 'https://schema.org', '@type'
   {s === 'gallery' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap" data-gallery>
     <div class="sec-head"><h2 class="h2" id="tool-h">Real glimpses of masterclasses, debate battles and meetups.</h2></div>
     <div class="chips" role="group" aria-label="Filter gallery">{galleryCats.map((c, i) => <button class="chip" type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}<span class="sr-only" data-filter-status aria-live="polite"></span></div>
-    <div class="masonry">{gallery.map(([f, c]) => <figure data-cat={galleryCat[f]}><button class="open" type="button" data-src={`/images/interactup/${f}`} data-cap={c}><img src={`/images/interactup/${f}`} alt="" loading="lazy" /><figcaption>{c}<small>{galleryCat[f]}</small></figcaption><span class="sr-only"> Enlarge photo</span></button></figure>)}</div>
+    <div class="masonry">{gallery.map(([f, c]) => <figure data-cat={galleryCat[f]}><button class="open" type="button" data-src={`/images/interactup/${f}`} data-cap={c}><img src={`/images/interactup/${f}`} srcset={`${small(f, 640)} 640w, /images/interactup/${f} ${posterDims[f][0]}w`} sizes="(max-width: 700px) 92vw, 33vw" width={posterDims[f][0]} height={posterDims[f][1]} alt="" loading="lazy" decoding="async" /><figcaption>{c}<small>{galleryCat[f]}</small></figcaption><span class="sr-only"> Enlarge photo</span></button></figure>)}</div>
     <dialog class="lightbox" aria-label="Photo viewer"><button class="icon-btn close" type="button" aria-label="Close photo">✕</button><img alt="" /><p></p></dialog>
   </div></section>}
 
   {s === 'committee' && <>
     <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Volunteer for the NGO. Earn more than a title.</h2></div><Slider label="Committee benefits">{committeeBenefits.map(([t, d]) => <div class="slide"><article class="card tilt" data-tilt="5"><h3 class="h3">{t}</h3><p>{d}</p></article></div>)}</Slider><p class="note" style="margin-top:20px">More privileges unlock with milestones.</p></div></section>
-    <section class="section" aria-labelledby="ppl-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="ppl-h">Meet the team.</h2></div><div class="people">{committee.map((n) => <figure class="person tilt" data-tilt="8"><img src={`/images/interactup/${n}.webp`} alt={`Portrait of ${n}, National Core Committee member`} width="400" height="400" loading="lazy" /><figcaption>{n}<small>National Core</small></figcaption></figure>)}</div></div></section>
+    <section class="section" aria-labelledby="ppl-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="ppl-h">Meet the team.</h2></div><div class="people">{committee.map((n) => <figure class="person tilt" data-tilt="8"><img src={`/images/interactup/${n}.webp`} srcset={`${small(n + '.webp', 400)} 400w, /images/interactup/${n}.webp 800w`} sizes="(max-width: 700px) 46vw, 220px" alt={`Portrait of ${n}, National Core Committee member`} width="400" height="400" loading="lazy" /><figcaption>{n}<small>National Core</small></figcaption></figure>)}</div></div></section>
   </>}
 
   {s === 'startup' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap split"><div><h2 class="h2" id="tool-h">Turn theory into real execution.</h2><p class="lede">Co-create early-stage products with a weekly peer check-in: early feedback, MVP testing and launch roadblocks.</p></div><div class="panel"><h3 class="h3">Co-founder matching portal</h3><p class="muted" style="margin:12px 0 24px">Share an idea outline and the skills you need. We match builders across engineering, medicine, law, design and business.</p><ul class="checks" style="grid-template-columns:1fr"><li>Weekly peer check-ins</li><li>Co-founder matching</li><li>Venture pitching at weekend showcases</li></ul><a class="btn btn-accent" style="margin-top:24px" href={SITE.pitchForm} target="_blank" rel="noopener">Submit pitch deck<span class="sr-only"> (opens in a new tab)</span></a></div></div></section>}

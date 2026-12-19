@@ -37,7 +37,7 @@ export async function mountHero(canvas: HTMLCanvasElement) {
   group.add(orb);
 
   // members
-  const N = 6000, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N);
+  const N = innerWidth < 700 ? 2500 : 6000, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N);
   const cA = new THREE.Color('#EFBF04'), cB = new THREE.Color('#C2B067'), cC = new THREE.Color('#F8F6F0');
   for (let i = 0; i < N; i++) {
     const r = 2.6 + Math.pow(Math.random(), 0.7) * 8, arm = (i % 3) * (Math.PI * 2 / 3), a = r * 0.55 + arm + (Math.random() - 0.5) * 0.9;

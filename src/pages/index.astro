@@ -129,6 +129,11 @@ const rooms = [
   import { mountHero } from '../scripts/hero3d';
   import { initRing } from '../scripts/widgets';
   const c = document.querySelector<HTMLCanvasElement>('canvas.gl');
-  if (c) { const go = () => mountHero(c); 'requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 800 }) : setTimeout(go, 200); }
+  if (c) {
+    // Start the 3D scene after the page has loaded and the browser is idle, so it never competes with the first paint.
+    const go = () => mountHero(c);
+    const start = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1200));
+    document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true });
+  }
   const ring = document.querySelector<HTMLElement>('.ring-wrap'); if (ring) initRing(ring);
 </script>
