@@ -1,0 +1,15 @@
+---
+interface Props { label?: string; two?: boolean }
+const { label = 'cards', two = false } = Astro.props;
+---
+<div class={`slider${two ? ' two' : ''}`} data-slider data-label={label}>
+  {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex -- keyboard-scrollable carousel region */}
+  <div class="track" tabindex="0" role="group" aria-roledescription="carousel" aria-label={label}>
+    <slot />
+  </div>
+  <div class="slider-ui"><div class="dots"></div><button type="button" class="slider-toggle">Pause slideshow</button></div>
+</div>
+<script>
+  import { initSlider } from '../scripts/widgets';
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach(initSlider);
+</script>

@@ -1,0 +1,44 @@
+---
+import ToolNoScript from '../components/ToolNoScript.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CohortEstimator from '../components/CohortEstimator';
+import { immersion as m, SITE } from '../data/site';
+const ld = { '@context': 'https://schema.org', '@type': 'Course', name: 'University Immersion Program, New Delhi Edition', description: 'A customisable 2 to 7 day experiential learning program in New Delhi with live market challenges, mind games and behavioural observation.', provider: { '@type': 'Organization', name: 'InteractUp', url: SITE.url }, offers: { '@type': 'Offer', priceCurrency: 'INR', price: '3000', description: 'Starting price per student per day' } };
+---
+<BaseLayout title="University Immersion Program, New Delhi | InteractUp" description="A 2 to 7 day experiential learning program in New Delhi for universities: live market challenges, mind games, 360° observation and flexible itineraries from ₹3,000 per student per day." image="/images/stock/india-gate.jpg" jsonLd={[ld]}>
+  <section class="page-hero dark" aria-labelledby="h1">
+    <div class="wrap hero-intro">
+      
+      <h1 class="h1" id="h1" style="max-width:14ch">Where academic theory meets real-world execution.</h1>
+      <p class="lede">Customisable multi-day programs that combine live market challenges, mind games and behavioural observation. Practical learning, real-world exposure and personal growth, tailored to each department.</p>
+      <div class="row" style="margin-top:32px"><a class="btn" style="--b:#EFBF04;--t:#111" href={SITE.partnerWhatsapp} target="_blank" rel="noopener">Partner with us<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn-ghost" style="--t:#F8F6F0;border-color:rgba(248,246,240,.32)" href="#estimator">Estimate cohort investment</a></div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-label="Key facts"><div class="wrap"><div class="stats">{m.facts.map(([b, l]) => <div class="stat"><b style="font-size:clamp(2rem,4.4vw,3.4rem)">{b}</b><span>{l}</span></div>)}</div></div></section>
+
+  <section class="section" id="pedagogy" aria-labelledby="ped-h"><div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="ped-h">Designed for deans, IQAC and placement cells.</h2><p class="lede">A four-stage cycle for management, engineering, law and liberal arts cohorts.</p></div>
+    <ol class="grid g4">{m.cycle.map(([t, d]) => <li class="card tilt reveal" data-tilt="6"><h3 class="h3">{t}</h3><p>{d}</p></li>)}</ol>
+    <h3 class="h3" style="margin:56px 0 8px">Twelve core competencies</h3>
+    <ul class="checks">{m.competencies.map((c) => <li>{c}</li>)}</ul>
+  </div></section>
+
+  <section class="section alt" id="workshops" aria-labelledby="ws-h"><div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="ws-h">High-accountability stages.</h2></div>
+    <div class="grid g2">{m.arenas.map(([t, d]) => <article class="card tilt" data-tilt="5"><h3 class="h3">{t}</h3><p>{d}</p></article>)}</div>
+    <div class="card" style="margin-top:20px"><h3 class="h3">Individual tracking and InteractUp credits</h3><p>Performance earns InteractUp credits, an exclusive in-program currency, across seven dimensions, with final standings and awards.</p><ul class="checks" style="margin-top:14px">{m.credits.map((c) => <li>{c}</li>)}</ul></div>
+  </div></section>
+
+  <section class="section stage-dark" id="simulations" aria-labelledby="sim-h"><div class="wrap split">
+    <div><h2 class="h2" id="sim-h">The Real Delhi Market Challenge.</h2><p class="lede">Teams multiply a seed amount through live market tasks, with real customers, real prices and a real clock.</p></div>
+    <ul class="grid g2" style="gap:14px">{m.market.map((c) => <li class="card tilt" data-tilt="8" style="padding:20px 22px"><strong style="letter-spacing:-.02em">{c}</strong></li>)}</ul>
+  </div></section>
+
+  <section class="section" id="delhi" aria-labelledby="delhi-h"><div class="wrap grid g2">
+    <article class="card tilt" data-tilt="4"><span class="tag">Delhi exposure</span><h2 class="h3" id="delhi-h">Sightseeing and culture</h2><p>Cultural immersion in New Delhi is woven into the program so learning stays rooted in the city.</p></article>
+    <article class="card tilt" id="itinerary" data-tilt="4"><span class="tag">Flexible itinerary</span><h2 class="h3">Two to seven days, customised per department</h2><p>Choose the duration and mix of workshops, simulations and field time that suits your cohort.</p></article>
+  </div></section>
+
+  <section class="section alt" id="investment" aria-labelledby="inv-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="inv-h">Estimate your cohort.</h2><p class="lede">Programs start from ₹3,000 per student per day for cohorts of 20 or more.</p></div><ToolNoScript name="The cohort estimator" /><CohortEstimator client:visible /></div></section>
+</BaseLayout>

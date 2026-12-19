@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { campusBenefits } from '../data/initiatives';
+import Slider from '../components/Slider.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Launch a Campus Chapter | InteractUp" description="Bring an official InteractUp chapter to your college: campus competitions, R&D, live projects, internships, international delegations and immersion programs." image="/images/stock/students-meeting.jpg">
+  <section class="page-hero dark" aria-labelledby="h1"><div class="wrap hero-intro"><h1 class="h1" id="h1" style="max-width:14ch">Launch an official InteractUp chapter on your campus.</h1><p class="lede">Benefits you cannot ignore, for students across every discipline. Start with a small pilot, then grow.</p><div class="row" style="margin-top:32px"><a class="btn" style="--b:#EFBF04;--t:#111" href={SITE.partnerWhatsapp} target="_blank" rel="noopener">Request partner chapter details<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn-ghost" style="--t:#F8F6F0;border-color:rgba(248,246,240,.32)" href="/studio">Plan a pilot</a></div></div></section>
+  <section class="section" aria-labelledby="b-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="b-h">What partner campuses unlock.</h2></div><Slider label="Campus benefits">{campusBenefits.map(([t, d]) => <div class="slide"><article class="card tilt" data-tilt="5"><h3 class="h3">{t}</h3><p>{d}</p></article></div>)}</Slider></div></section>
+  <section class="section alt" aria-labelledby="how-h"><div class="wrap split"><div><h2 class="h2" id="how-h">A clear first conversation.</h2></div><ol class="steps"><li><div><h3>Set your context</h3><p>Choose your goal, cohort and available time.</p></div></li><li><div><h3>Generate a working brief</h3><p>Get a practical agenda, roles and success measures.</p></div></li><li><div><h3>Make it yours</h3><p>Edit, share or download it for an internal discussion.</p></div></li></ol></div></section>
+  <section class="section"><div class="wrap"><div class="cta-band"><h2 class="h2" style="max-width:14ch;margin-inline:auto">Build the first version in minutes.</h2><p class="lede">The studio stays in your browser and sends nothing.</p><div class="row" style="margin-top:28px"><a class="btn" href="/studio">Open Campus Pilot Studio</a></div></div></div></section>
+</BaseLayout>

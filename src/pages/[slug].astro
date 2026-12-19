@@ -1,0 +1,100 @@
+---
+import ToolNoScript from '../components/ToolNoScript.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpeakBooth from '../components/SpeakBooth';
+import StreakArena from '../components/StreakArena';
+import LinkedInBuilder from '../components/LinkedInBuilder';
+import Matchmaker from '../components/Matchmaker';
+import { experiences, gallery, committee, sourceDetails } from '../data/ecosystem';
+import { projectTracks, applications } from '../data/initiatives';
+import Slider from '../components/Slider.astro';
+import { slugPhoto, srcset } from '../data/photos';
+import { SITE, faqs, cities, trackMeta, committeeBenefits, announcements, galleryCats, galleryCat } from '../data/site';
+export function getStaticPaths() { return experiences.filter((e) => e.slug !== 'immersion').map((experience) => ({ params: { slug: experience.slug }, props: { experience } })); }
+const { experience: e } = Astro.props;
+const s = e.slug;
+const ph = s === 'gallery' ? slugPhoto.gallery : (slugPhoto[s] ?? { src: e.image, alt: e.imageAlt });
+const details = sourceDetails[s];
+const cta: Record<string, [string, string, boolean]> = {
+  booth: ['Start the challenge', '#tool', false], streak: ['Try the simulator', '#tool', false], matchmaker: ['Take the 3-question quiz', '#tool', false], gallery: ['Browse the archive', '#tool', false],
+  announcements: ['See what is open', '#tool', false], committee: ['Volunteer with us', SITE.whatsapp, true], startup: ['Submit your pitch deck', SITE.pitchForm, true], nutrients: ['Apply for an invite', SITE.nutrientsForm, true],
+  impact: ['Talk to partnerships', SITE.partnerWhatsapp, true], 'live-projects': ['Collaborate on a project', SITE.partnerWhatsapp, true], applications: ['See open forms', '#tool', false], professionals: ['Join a city meetup', '/applications', false]
+};
+const [ctaLabel, ctaHref, ext] = cta[s] ?? ['Explore', '#detail', false];
+const pageTitle = `${e.label} | InteractUp`;
+const faqLd = s === 'booth' ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
+const galleryLd = s === 'gallery' ? [{ '@context': 'https://schema.org', '@type': 'ImageGallery', name: 'InteractUp event gallery', image: gallery.map(([f, c]) => ({ '@type': 'ImageObject', contentUrl: SITE.url + '/images/interactup/' + f, caption: c })) }] : [];
+
+---
+<BaseLayout title={pageTitle} description={`${e.summary} ${e.proof}`.slice(0, 300)} image={ph.src} imageAlt={ph.alt} jsonLd={[...faqLd, ...galleryLd]}>
+  <section class="page-hero dark" aria-labelledby="h1">
+    <div class="wrap split">
+      <div class="hero-intro">
+        
+        <h1 class="h1" id="h1" style="font-size:clamp(2.4rem,6vw,4.8rem)">{e.title}</h1>
+        <p class="lede">{e.summary}</p>
+        <div class="row" style="margin-top:32px"><a class="btn" style="--b:#EFBF04;--t:#111" href={ctaHref} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>{ctaLabel}{ext && <span class="sr-only"> (opens in a new tab)</span>}</a><a class="btn btn-ghost" style="--t:#F8F6F0;border-color:rgba(248,246,240,.32)" href="/opportunities">Explore opportunities</a></div>
+      </div>
+      <figure class="hero-media" style="margin:0"><div class="frame tilt" data-tilt="5"><img src={ph.src} srcset={srcset(ph.src)} sizes="(max-width: 980px) 92vw, 600px" alt={ph.alt} width="1400" height="933" fetchpriority="high" /></div><figcaption><strong>{e.label}</strong><br />{e.proof}</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section tight" id="detail" aria-labelledby="inside-h">
+    <div class="wrap">
+      <h2 class="h2" id="inside-h" style="margin-bottom:36px">Inside this space</h2>
+      <div class="grid g3">{e.focus.map((f) => <article class="card tilt reveal" data-tilt="5"><h3 class="h3">{f}</h3></article>)}</div>
+      {details && <div class="grid g3" style="margin-top:20px">{details.map(([t, d]) => <article class="card tilt reveal" data-tilt="5"><h3 class="h3">{t}</h3><p>{d}</p></article>)}</div>}
+    </div>
+  </section>
+
+  {s === 'booth' && <>
+    <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Speak. Then see how you sounded.</h2></div><ToolNoScript name="The Speak Booth" /><SpeakBooth client:visible /></div></section>
+    <section class="section" aria-labelledby="faq-h"><div class="wrap"><div class="sec-head center"><h2 class="h2" id="faq-h">Public speaking questions, answered.</h2></div><div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+  </>}
+
+  {s === 'streak' && <>
+    <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Consistent winning takes discipline. Here is how it pays.</h2><p class="lede">Win soft-skill competitions, fluency debates and showcases to climb the ladder and earn verified certificates.</p></div><ToolNoScript name="The Streak Arena" /><StreakArena client:visible /></div></section>
+    <section class="section" aria-labelledby="li-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="li-h">Turn weekly wins into a personal brand.</h2></div><ToolNoScript name="The LinkedIn builder" /><LinkedInBuilder client:visible /></div></section>
+  </>}
+
+  {s === 'matchmaker' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head center"><h2 class="h2" id="tool-h">Find your perfect circle.</h2><p class="lede">Three questions. No sign-up. Always free.</p></div><ToolNoScript name="Circle Matches" /><Matchmaker client:visible /></div></section>}
+
+  {s === 'announcements' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">What is happening now.</h2></div><Slider label="Announcements">{announcements.map((a) => <div class="slide"><article class="card tilt" data-tilt="5"><span class="tag">{a.tag}</span><h3 class="h3">{a.title}</h3><p>{a.body}</p><a class="link" style="margin-top:20px" href={a.href} target="_blank" rel="noopener">{a.cta}<span class="sr-only"> (opens in a new tab)</span></a></article></div>)}</Slider></div></section>}
+
+  {s === 'gallery' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap" data-gallery>
+    <div class="sec-head"><h2 class="h2" id="tool-h">Real glimpses of masterclasses, debate battles and meetups.</h2></div>
+    <div class="chips" role="group" aria-label="Filter gallery">{galleryCats.map((c, i) => <button class="chip" type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}<span class="sr-only" data-filter-status aria-live="polite"></span></div>
+    <div class="masonry">{gallery.map(([f, c]) => <figure data-cat={galleryCat[f]}><button class="open" type="button" data-src={`/images/interactup/${f}`} data-cap={c}><img src={`/images/interactup/${f}`} alt="" loading="lazy" /><figcaption>{c}<small>{galleryCat[f]}</small></figcaption><span class="sr-only"> Enlarge photo</span></button></figure>)}</div>
+    <dialog class="lightbox" aria-label="Photo viewer"><button class="icon-btn close" type="button" aria-label="Close photo">✕</button><img alt="" /><p></p></dialog>
+  </div></section>}
+
+  {s === 'committee' && <>
+    <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Volunteer for the NGO. Earn more than a title.</h2></div><Slider label="Committee benefits">{committeeBenefits.map(([t, d]) => <div class="slide"><article class="card tilt" data-tilt="5"><h3 class="h3">{t}</h3><p>{d}</p></article></div>)}</Slider><p class="note" style="margin-top:20px">More privileges unlock with milestones.</p></div></section>
+    <section class="section" aria-labelledby="ppl-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="ppl-h">Meet the team.</h2></div><div class="people">{committee.map((n) => <figure class="person tilt" data-tilt="8"><img src={`/images/interactup/${n}.webp`} alt={`Portrait of ${n}, National Core Committee member`} width="400" height="400" loading="lazy" /><figcaption>{n}<small>National Core</small></figcaption></figure>)}</div></div></section>
+  </>}
+
+  {s === 'startup' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap split"><div><h2 class="h2" id="tool-h">Turn theory into real execution.</h2><p class="lede">Co-create early-stage products with a weekly peer check-in: early feedback, MVP testing and launch roadblocks.</p></div><div class="panel"><h3 class="h3">Co-founder matching portal</h3><p class="muted" style="margin:12px 0 24px">Share an idea outline and the skills you need. We match builders across engineering, medicine, law, design and business.</p><ul class="checks" style="grid-template-columns:1fr"><li>Weekly peer check-ins</li><li>Co-founder matching</li><li>Venture pitching at weekend showcases</li></ul><a class="btn btn-accent" style="margin-top:24px" href={SITE.pitchForm} target="_blank" rel="noopener">Submit pitch deck<span class="sr-only"> (opens in a new tab)</span></a></div></div></section>}
+
+  {s === 'nutrients' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">How Mind Nutrients works.</h2></div><ol class="steps"><li><div><h3>Form a group of six or seven</h3><p>Pick a modern topic: AI workflows, policy and law, healthcare and tech systems, strategy or valuation.</p></div></li><li><div><h3>Study on your own</h3><p>Everyone prepares independently, so each person owns a slice of the topic.</p></div></li><li><div><h3>Teach it in ten minutes</h3><p>Teaching under a timer sharpens thinking, speeds up learning and builds zero-jealousy professional networks.</p></div></li></ol><div class="row" style="margin-top:32px"><a class="btn btn-accent" href={SITE.nutrientsForm} target="_blank" rel="noopener">Apply for an invite<span class="sr-only"> (opens in a new tab)</span></a><span class="note">Batches are invite-only to keep sharing focused.</span></div></div></section>}
+
+  {s === 'impact' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Audited execution, leadership and industry collaboration.</h2><p class="lede">A pan-India ecosystem of 6,000+ members across 45+ campuses. Pick a collaboration path.</p></div><div class="grid g3"><article class="card tilt" data-tilt="5"><h3 class="h3">College collaboration</h3><p>Launch a campus chapter with competitions, immersion programs and cohorts.</p><a class="link" style="margin-top:18px" href="/campuses">Campus benefits</a></article><article class="card tilt" data-tilt="5"><h3 class="h3">Live projects and field audits</h3><p>Pan-India audits, research and campus drives run by vetted student cohorts.</p><a class="link" style="margin-top:18px" href="/live-projects">See project tracks</a></article><article class="card tilt" data-tilt="5"><h3 class="h3">Branded competition and youth awareness</h3><p>End-to-end competition builds and campus branding with a motivated audience.</p><a class="link" style="margin-top:18px" href={SITE.partnerWhatsapp} target="_blank" rel="noopener">Chat with partnerships<span class="sr-only"> (opens in a new tab)</span></a></article></div></div></section>}
+
+  {s === 'live-projects' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Six tracks. Real clients. Real evidence.</h2></div><Slider label="Live project tracks">{projectTracks.map(([t, d]) => <div class="slide"><article class="card tilt" data-tilt="5"><span class={`tag ${trackMeta[t]?.tag.startsWith('Past') ? 'warm' : ''}`}>{trackMeta[t]?.tag}</span><h3 class="h3">{t}</h3><p>{d}</p>{t === 'Mystery Audit' && <div class="cityrow">{cities.map((c) => <span>{c}</span>)}</div>}</article></div>)}</Slider></div></section>}
+
+  {s === 'applications' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Open registration forms. All matches are free.</h2></div><div class="grid g2">{applications.map(([t, d, u]) => <a class="card tilt" data-tilt="4" style="text-decoration:none" href={u} target="_blank" rel="noopener"><h3 class="h3">{t}</h3><p>{d}</p><span class="link" style="margin-top:18px">Open form<span class="sr-only"> (opens in a new tab)</span></span></a>)}</div></div></section>}
+
+  {s === 'professionals' && <section class="section alt" id="tool" aria-labelledby="tool-h"><div class="wrap"><div class="sec-head"><h2 class="h2" id="tool-h">Engineering, medicine, law, management, finance and tech.</h2></div><Slider label="Domain circles">{['Engineering', 'Medical', 'Law', 'Management', 'Finance', 'Tech'].map((d) => <div class="slide"><article class="card tilt" data-tilt="6"><h3 class="h3">{d}</h3><p>Peers in your field, online and offline.</p></article></div>)}</Slider><div class="row" style="margin-top:32px"><a class="btn btn-accent" href={applications[6][2]} target="_blank" rel="noopener">City meetups<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn-ghost" href={applications[7][2]} target="_blank" rel="noopener">Corporate chapters and referrals<span class="sr-only"> (opens in a new tab)</span></a></div></div></section>}
+
+  <section class="section"><div class="wrap"><div class="cta-band reveal"><h2 class="h2" style="max-width:14ch;margin-inline:auto">The next room is already open.</h2><p class="lede">Find the space that fits your next move.</p><div class="row" style="margin-top:30px"><a class="btn" href="/opportunities">Find your next opportunity</a><a class="btn btn-ghost" href={SITE.whatsapp} target="_blank" rel="noopener">Join the community<span class="sr-only"> (opens in a new tab)</span></a></div></div></div></section>
+</BaseLayout>
+<script>
+  import { initFilter } from '../scripts/widgets';
+  const g = document.querySelector<HTMLElement>('[data-gallery]');
+  if (g) {
+    initFilter(g, '[data-filter]', 'figure[data-cat]', 'cat');
+    const dlg = g.querySelector<HTMLDialogElement>('dialog')!, img = dlg.querySelector('img')!, cap = dlg.querySelector('p')!;
+    g.querySelectorAll<HTMLButtonElement>('button.open').forEach((b) => b.addEventListener('click', () => { img.src = b.dataset.src!; img.alt = b.dataset.cap!; cap.textContent = b.dataset.cap!; dlg.showModal(); }));
+    dlg.querySelector('.close')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>

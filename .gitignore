@@ -1,0 +1,4 @@
+CumulusTraining/
+node_modules/
+dist/
+.astro/

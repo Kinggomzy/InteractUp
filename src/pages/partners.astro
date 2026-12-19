@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { srcset } from '../data/photos';
+---
+<BaseLayout title="Partner With InteractUp | Brands and Organisations" description="Put a real brief in young hands: live audits, youth research, branded competitions and campus activations with a 6,000+ member community." image="/images/stock/startup-table.jpg">
+  <section class="page-hero dark" aria-labelledby="h1"><div class="wrap hero-intro"><h1 class="h1" id="h1" style="max-width:14ch">Make participation part of your impact.</h1><p class="lede">Create encounters that are useful to young people and connected to real organisational questions.</p><div class="row" style="margin-top:32px"><a class="btn" style="--b:#EFBF04;--t:#111" href={SITE.partnerWhatsapp} target="_blank" rel="noopener">Chat with partnerships<span class="sr-only"> (opens in a new tab)</span></a></div></div></section>
+  <section class="section"><div class="wrap grid g3">
+    {[['Challenge', 'Put a real brief in young hands.', '/images/stock/startup-table.jpg', 'Students building a prototype together'], ['Contribute', 'Bring your experience into the room.', '/images/stock/speaker-stage.jpg', 'Student speaking at a campus event'], ['Co-create', 'Build a project with student ownership.', '/images/stock/presenting.jpg', 'Students leading a campus showcase']].map(([t, h, i, a], n) => <article class="card init tilt" data-tilt="5"><div class="ph" style="aspect-ratio:4/3"><img src={i} srcset={srcset(i)} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 33vw" alt={a} width="1400" height="933" loading={n < 2 ? undefined : 'lazy'} /></div><div class="body"><span class="tag">{t}</span><h2 class="h3">{h}</h2></div></article>)}
+  </div></section>
+  <section class="section alt"><div class="wrap"><div class="cta-band"><h2 class="h2" style="max-width:16ch;margin-inline:auto">Good partnership creates participation, not just visibility.</h2><div class="row" style="margin-top:28px"><a class="btn" href="/live-projects">See live project tracks</a><a class="btn btn-ghost" href="/impact">Impact and brand</a></div></div></div></section>
+</BaseLayout>

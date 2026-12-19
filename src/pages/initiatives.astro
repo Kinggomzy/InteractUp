@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { initiatives } from '../data/initiatives';
+import { initiativePhoto, srcset } from '../data/photos';
+const cats = ['All', ...Array.from(new Set(initiatives.map((i) => i.category)))];
+const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'InteractUp initiatives', itemListElement: initiatives.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.title, description: i.description })) };
+---
+<BaseLayout title="All 13 Initiatives | InteractUp" description="Explore InteractUp's 13+ ecosystems: fluency batches, InspireTalk, Mind Nutrients, live projects, theatre, LinkedIn branding, startups, Connect Circle and more. All free." image="/images/stock/speaker-stage.jpg" jsonLd={[ld]}>
+  <section class="page-hero" aria-labelledby="h1"><div class="wrap hero-intro"><h1 class="h1" id="h1" style="max-width:14ch">Thirteen ways to make participation practical.</h1><p class="lede">Speaking, careers, real-world execution, wellbeing and global connection, under one roof.</p></div></section>
+  <section class="section tight" data-init aria-label="Initiatives"><div class="wrap">
+    <div class="chips" role="group" aria-label="Filter initiatives">{cats.map((c, i) => <button class="chip" type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}<span class="sr-only" data-filter-status aria-live="polite"></span></div>
+    <div class="init-grid">{initiatives.map((i, n) => <article class="card init tilt" data-tilt="5" data-category={i.category}><div class="ph"><img src={initiativePhoto[i.title].src} srcset={srcset(initiativePhoto[i.title].src)} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 33vw" alt={initiativePhoto[i.title].alt} width="1400" height="933" loading={n < 3 ? undefined : 'lazy'} fetchpriority={n === 0 ? 'high' : undefined} /></div><div class="body"><span class="tag">{i.category}</span><h2 class="h3">{i.title}</h2><p>{i.description}</p></div></article>)}</div>
+  </div></section>
+  <section class="section"><div class="wrap"><div class="cta-band"><h2 class="h2" style="max-width:14ch;margin-inline:auto">Not sure where to start?</h2><p class="lede">Answer three questions and we will match you with a circle.</p><div class="row" style="margin-top:28px"><a class="btn" href="/matchmaker">Find your circle</a></div></div></div></section>
+</BaseLayout>
+<script>
+  import { initFilter } from '../scripts/widgets';
+  const s = document.querySelector<HTMLElement>('[data-init]'); if (s) initFilter(s, '[data-filter]', '[data-category]', 'category');
+</script>

@@ -1,0 +1,9 @@
+---
+import ToolNoScript from '../components/ToolNoScript.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OpportunityExplorer from '../components/OpportunityExplorer';
+---
+<BaseLayout title="Opportunities: Speak, Build, Lead, Belong | InteractUp" description="Browse places to begin: speaker booth, circle matches, campus showcases, startup launchpad, Mind Nutrients and university immersion." image="/images/stock/speaker-stage.jpg">
+  <section class="page-hero" aria-labelledby="h1"><div class="wrap hero-intro"><h1 class="h1" id="h1" style="max-width:14ch">What do you want to move toward?</h1><p class="lede">Search or filter. Every card is a real way in.</p></div></section>
+  <section class="section tight"><div class="wrap"><ToolNoScript name="The opportunity search" /><OpportunityExplorer client:load /></div></section>
+</BaseLayout>

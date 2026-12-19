@@ -1,0 +1,9 @@
+---
+import ToolNoScript from '../components/ToolNoScript.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PilotStudio from '../components/PilotStudio';
+---
+<BaseLayout title="Campus Pilot Studio | InteractUp" description="Generate an editable campus pilot brief in minutes: agenda, roles and success signals. Nothing is sent anywhere." image="/images/stock/students-meeting.jpg">
+  <section class="page-hero" aria-labelledby="h1"><div class="wrap hero-intro"><h1 class="h1" id="h1" style="max-width:14ch">Turn an early idea into a useful room.</h1><p class="lede">Choose a context. Get an agenda, roles and success signals. Edit freely. Everything stays in your browser.</p></div></section>
+  <section class="section tight"><div class="wrap"><ToolNoScript name="The pilot studio" /><PilotStudio client:load /></div></section>
+</BaseLayout>
